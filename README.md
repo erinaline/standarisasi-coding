@@ -1,83 +1,81 @@
+# Tugas Mandiri — Pengujian dan Integrasi Kode
 
-# Tugas Mandiri - Pengujian dan Integrasi Kode
+## Deskripsi
 
-## Deskripsi Proyek
+Project ini menerapkan pengujian unit dan integrasi berkelanjutan (Continuous Integration/CI) pada modul `ShoppingCart`. Fitur yang diuji meliputi penambahan barang, penghapusan barang, perhitungan subtotal, perhitungan total dengan diskon dan pajak, penghitungan jumlah barang, serta pengosongan keranjang.
 
-Proyek ini merupakan tugas mandiri untuk menerapkan pengujian perangkat lunak dan integrasi kode menggunakan JavaScript.
+Pengujian ditulis menggunakan pola Arrange–Act–Assert (AAA). Setiap nama test menggunakan pola `should...when...` agar tujuan pengujian mudah dipahami.
 
-Proyek ini memiliki dua modul utama:
+## Teknologi
 
-1. **User**: Mengelola data pengguna.
-2. **ShoppingCart**: Mengelola keranjang belanja, menambahkan barang, menghapus barang, menghitung subtotal, diskon, dan pajak.
+- Node.js 20
+- Jest 29 untuk unit testing dan coverage
+- ESLint 8 untuk pemeriksaan kualitas kode
+- Prettier 3 untuk konsistensi format
+- GitHub Actions untuk CI otomatis
 
-## Teknologi yang Digunakan
+## Persyaratan
 
-- JavaScript
-- Node.js
-- Jest
-- ESLint
-- Prettier
-- GitHub Actions
+- Node.js versi 20 atau lebih baru
+- npm
+- Git (untuk menghubungkan project ke GitHub)
 
-## Cara Menjalankan Proyek
-
-Instal seluruh dependensi:
+## Instalasi dan Pengujian
 
 ```bash
 npm install
-```
-
-Menjalankan pengujian:
-
-```bash
 npm test
-```
-
-Menjalankan pengujian dengan laporan coverage:
-
-```bash
-npm test -- --coverage
-```
-
-Menjalankan pemeriksaan kode:
-
-```bash
+npm run test:coverage
 npm run lint
+npm run format:check
+npm run coverage:check
 ```
 
-Memeriksa format kode:
+Untuk memperbaiki format secara otomatis:
 
 ```bash
-npm run format:check
+npm run format
 ```
 
-## Struktur Folder
+## Aturan Keranjang Belanja
+
+1. Nama barang wajib berupa teks dan tidak boleh kosong.
+2. Harga wajib berupa angka terbatas (finite) dan tidak boleh negatif.
+3. Kuantitas harus berupa bilangan bulat positif. Jika tidak diberikan, kuantitas bernilai satu.
+4. Penambahan barang dengan nama yang sama akan menambah kuantitas barang yang sudah ada.
+5. Barang yang tidak ditemukan tidak dapat dihapus.
+6. Tarif diskon dan pajak berada pada rentang 0 sampai 1 (0%–100%).
+7. Diskon diterapkan sebelum pajak. Total akhir dibulatkan ke bilangan bulat terdekat.
+
+## Struktur Project
 
 ```text
 .
-├── src/
-│   ├── User.js
-│   └── ShoppingCart.js
-├── tests/
-│   ├── User.test.js
-│   └── ShoppingCart.test.js
 ├── .github/
 │   └── workflows/
 │       └── ci.yml
+├── src/
+│   └── ShoppingCart.js
+├── tests/
+│   └── ShoppingCart.test.js
+├── .eslintrc.json
+├── .gitignore
+├── .prettierrc.json
+├── jest.config.js
 ├── package.json
 └── README.md
 ```
 
-## Pengujian
+## Continuous Integration
 
-Pengujian dilakukan menggunakan metode AAA:
+Workflow GitHub Actions berjalan ketika ada push ke branch `main` atau `develop`, serta ketika ada pull request menuju `main`. Pipeline memasang dependency menggunakan `npm install`, menjalankan ESLint, memeriksa format Prettier, menjalankan test beserta coverage threshold, lalu mengunggah laporan coverage sebagai artifact.
 
-- **Arrange**: Menyiapkan data pengujian.
-- **Act**: Menjalankan fungsi yang diuji.
-- **Assert**: Memeriksa hasil pengujian.
+## Hasil Pengujian
 
-Pengujian mencakup fungsi penambahan barang, penghapusan barang, perhitungan subtotal, diskon, pajak, dan pengosongan keranjang.
+Jumlah test case, persentase coverage, dan status CI harus diisi berdasarkan hasil eksekusi aktual. Target coverage minimum pada konfigurasi Jest adalah 80% untuk statements, branches, functions, dan lines.
 
-## Kesimpulan
+## Identitas
 
-Proyek ini menerapkan unit testing, pemeriksaan kualitas kode, code coverage, dan Continuous Integration (CI) untuk membantu memastikan kode berjalan dengan baik.
+- Nama: [Isi nama lengkap]
+- NIM: [Isi NIM]
+- Repository GitHub: [Isi URL repository]
